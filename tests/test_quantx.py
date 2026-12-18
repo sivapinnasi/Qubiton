@@ -143,7 +143,15 @@ def test_load_dimacs_and_gset(tmp_path):
 
 
 def test_receipt_cache(tmp_path):
-    r = qx.Receipt("planck2", ["oj_job_123"], ["https://cloud.ojanvu.com/verify?job=oj_job_123"], 4, -2.0, 0.5, {"shots": 400})
+    r = qx.Receipt(
+        "planck2",
+        ["oj_job_123"],
+        ["https://cloud.ojanvu.com/verify?job=oj_job_123"],
+        4,
+        -2.0,
+        0.5,
+        {"shots": 400},
+    )
     p = qx.save_receipt(r, tmp_path / "receipt.json")
     loaded = qx.load_receipt(p)
     assert loaded == r

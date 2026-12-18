@@ -1,8 +1,6 @@
 """NetworkX 3.x backend plugin interface for quantx."""
 from __future__ import annotations
 
-import networkx as nx
-
 from . import solvers
 
 
@@ -34,5 +32,7 @@ class BackendInterface:
         if name == "min_weighted_vertex_cover":
             return lambda G, **kw: solvers.min_vertex_cover(G, weight=kw.get("weight"))[1]
         if name == "greedy_modularity_communities":
-            return lambda G, **kw: solvers.modularity_communities(G, weight=kw.get("weight", "weight"))[1]
+            return lambda G, **kw: solvers.modularity_communities(
+                G, weight=kw.get("weight", "weight")
+            )[1]
         raise AttributeError(name)

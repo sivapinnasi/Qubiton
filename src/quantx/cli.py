@@ -35,7 +35,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_solve = sub.add_parser("solve", help="Solve a single NP-hard graph problem.")
-    p_solve.add_argument("graph", help="Path to graph file (.edgelist, .clq, .col, .gset, .gml, .graphml)")
+    p_solve.add_argument(
+        "graph",
+        help="Path to graph file (.edgelist, .clq, .col, .gset, .gml, .graphml)",
+    )
     p_solve.add_argument(
         "--problem",
         default="max_cut",

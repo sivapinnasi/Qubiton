@@ -28,7 +28,11 @@ class Receipt:
         return self.backend == "planck2" and bool(self.job_ids)
 
     def __str__(self):
-        urls = ", ".join(self.verify_urls) if self.verify_urls else "none (local backend, no hardware receipt)"
+        urls = (
+            ", ".join(self.verify_urls)
+            if self.verify_urls
+            else "none (no hardware receipt)"
+        )
         return f"Receipt[{self.backend}] vars={self.n_vars} {self.elapsed:.2f}s verify: {urls}"
 
 
@@ -58,7 +62,7 @@ def max_cut(G: nx.Graph, weight: Optional[str] = "weight", backend=None):
 
 # ------------------------------------------------- Independent set / cover
 def _repair_is(G, nodes, idx, x, w):
-    """Make x a valid independent set (drop lower-weight endpoint of conflicts), then greedily extend."""
+    """Repair x into a valid independent set and greedily extend."""
     sel = {v for v in nodes if x[idx[v]] == 1}
     for u, v in G.edges():
         if u != v and u in sel and v in sel:
@@ -248,5 +252,12 @@ def max_dicut(G: nx.DiGraph, weight: Optional[str] = "weight", backend=None):
     res = _run(Q, backend, "max_dicut")
     x = res.x
     S = {v for v, i in idx.items() if x[i] == 1}
-    cut = float(sum(W[i, j] for i in range(len(nodes)) for j in range(len(nodes)) if x[i] == 1 and x[j] == 0))
+    cut = float(
+        sum(
+            W[i, j]
+            for i in range(len(nodes))
+            for j in range(len(nodes))
+            if x[i] == 1 and x[j] == 0
+        )
+    )
     return cut, (S, set(nodes) - S), _receipt([res], len(nodes))
