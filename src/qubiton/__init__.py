@@ -1,4 +1,4 @@
-"""quantx: NP-hard graph solvers for NetworkX graphs, backed by Ojanvu Planck 2."""
+"""qubiton: NP-hard graph solvers for NetworkX graphs, backed by Ojanvu Planck 2."""
 from .backends import configure, PlanckBackend, PlanckJob
 from .solvers import (
     max_cut,

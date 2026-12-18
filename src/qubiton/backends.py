@@ -150,7 +150,7 @@ class PlanckBackend:
             key = api_key or _CONFIG["api_key"] or os.environ.get("OJANVU_API_KEY")
             if not key:
                 raise RuntimeError(
-                    "No Ojanvu API key found: set OJANVU_API_KEY or call qx.configure(api_key=...)"
+                    "No Ojanvu API key found: set OJANVU_API_KEY or call qb.configure(api_key=...)"
                 )
             client = OjanvuClient(api_key=key)
         self.client = client
@@ -167,7 +167,7 @@ class PlanckBackend:
             raise RuntimeError(f"Planck returned {x.size} bits for {n} variables")
         return x
 
-    def submit(self, Q: np.ndarray, name: str = "quantx") -> PlanckJob:
+    def submit(self, Q: np.ndarray, name: str = "qubiton") -> PlanckJob:
         """Submit a QUBO to Planck 2 and return a non-blocking PlanckJob handle."""
         t0 = time.perf_counter()
         n = Q.shape[0]
@@ -192,7 +192,7 @@ class PlanckBackend:
             route = "hybrid-bqm"
         return PlanckJob(job, Q, route, self.shots, t0)
 
-    def solve(self, Q: np.ndarray, name: str = "quantx", **_) -> BackendResult:
+    def solve(self, Q: np.ndarray, name: str = "qubiton", **_) -> BackendResult:
         return self.submit(Q, name=name).result()
 
     def solve_batch(
@@ -202,7 +202,7 @@ class PlanckBackend:
         timeout_sec: Optional[float] = None,
     ) -> list[BackendResult]:
         """Submit a batch of QUBOs concurrently and collect their results."""
-        job_names = names if names is not None else [f"quantx-{i}" for i in range(len(matrices))]
+        job_names = names if names is not None else [f"qubiton-{i}" for i in range(len(matrices))]
         jobs = [self.submit(Q, name=nm) for Q, nm in zip(matrices, job_names)]
         return [j.result(timeout_sec=timeout_sec) for j in jobs]
 

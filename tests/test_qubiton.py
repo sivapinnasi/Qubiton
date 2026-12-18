@@ -4,8 +4,8 @@ import networkx as nx
 import numpy as np
 import pytest
 
-import quantx as qx
-from quantx import qubo as Q_
+import qubiton as qb
+from qubiton import qubo as Q_
 
 LIVE_PLANCK = pytest.mark.skipif(
     not os.environ.get("OJANVU_API_KEY"),
@@ -39,7 +39,7 @@ def test_mis_qubo_penalizes_edges():
 
 @LIVE_PLANCK
 def test_maxcut_live(G):
-    cut, (S, T), r = qx.max_cut(G)
+    cut, (S, T), r = qb.max_cut(G)
     assert S | T == set(G) and not S & T
     assert cut == nx.cut_size(G, S, T)
     assert r.verified_on_hardware
@@ -47,7 +47,7 @@ def test_maxcut_live(G):
 
 @LIVE_PLANCK
 def test_independent_set_live(G):
-    val, iset, r = qx.maximum_independent_set(G)
+    val, iset, r = qb.maximum_independent_set(G)
     assert all(not G.has_edge(u, v) for u in iset for v in iset if u != v)
     assert val == len(iset) and val >= 1
     assert r.verified_on_hardware
@@ -55,7 +55,7 @@ def test_independent_set_live(G):
 
 @LIVE_PLANCK
 def test_vertex_cover_live(G):
-    val, cover, r = qx.min_vertex_cover(G)
+    val, cover, r = qb.min_vertex_cover(G)
     assert all(u in cover or v in cover for u, v in G.edges())
     assert val == len(cover)
     assert r.verified_on_hardware
@@ -64,7 +64,7 @@ def test_vertex_cover_live(G):
 @LIVE_PLANCK
 def test_modularity_live():
     G = nx.planted_partition_graph(4, 10, 0.6, 0.05, seed=3)
-    q, comms, r = qx.modularity_communities(G)
+    q, comms, r = qb.modularity_communities(G)
     assert sorted(v for c in comms for v in c) == sorted(G)
     assert abs(q - nx.community.modularity(G, comms)) < 1e-9
     assert r.verified_on_hardware
@@ -72,14 +72,14 @@ def test_modularity_live():
 
 @LIVE_PLANCK
 def test_compare_live(G):
-    rows = qx.compare(G, verbose=False)
+    rows = qb.compare(G, verbose=False)
     assert len(rows) == 4
     assert all(r["backend"] == "planck2" for r in rows)
 
 
 @LIVE_PLANCK
 def test_max_clique_live(G):
-    size, clique, r = qx.max_clique(G)
+    size, clique, r = qb.max_clique(G)
     assert all(G.has_edge(u, v) for u in clique for v in clique if u != v)
     assert size == len(clique) and size >= 1
     assert r.verified_on_hardware
@@ -87,7 +87,7 @@ def test_max_clique_live(G):
 
 @LIVE_PLANCK
 def test_min_dominating_set_live(G):
-    size, dom, r = qx.min_dominating_set(G)
+    size, dom, r = qb.min_dominating_set(G)
     covered = set(dom)
     for v in dom:
         covered.update(G[v])
@@ -99,7 +99,7 @@ def test_min_dominating_set_live(G):
 @LIVE_PLANCK
 def test_graph_coloring_live():
     G = nx.cycle_graph(5)
-    conflicts, coloring, r = qx.graph_coloring(G, k=3)
+    conflicts, coloring, r = qb.graph_coloring(G, k=3)
     assert set(coloring.keys()) == set(G)
     assert conflicts == 0
     assert r.verified_on_hardware
@@ -107,7 +107,7 @@ def test_graph_coloring_live():
 
 @LIVE_PLANCK
 def test_async_and_batch_live():
-    b = qx.PlanckBackend(shots=100)
+    b = qb.PlanckBackend(shots=100)
     Q1 = Q_.maxcut_qubo(Q_.weight_matrix(nx.path_graph(4), *Q_.index_nodes(nx.path_graph(4)), None))
     job = b.submit(Q1, name="async-test")
     assert job.job_id is not None
@@ -124,7 +124,7 @@ def test_tsp_live():
     G = nx.complete_graph(5)
     for u, v in G.edges():
         G[u][v]["weight"] = 1.0
-    length, tour, r = qx.tsp(G)
+    length, tour, r = qb.tsp(G)
     assert len(tour) == 5 and set(tour) == set(G)
     assert length == pytest.approx(5.0)
     assert r.verified_on_hardware
@@ -133,17 +133,17 @@ def test_tsp_live():
 def test_load_dimacs_and_gset(tmp_path):
     dimacs = tmp_path / "sample.clq"
     dimacs.write_text("c comment\np edge 3 2\ne 1 2\ne 2 3\n", encoding="utf-8")
-    G1 = qx.load_dimacs(dimacs)
+    G1 = qb.load_dimacs(dimacs)
     assert G1.number_of_nodes() == 3 and G1.number_of_edges() == 2
 
     gset = tmp_path / "sample.txt"
     gset.write_text("3 2\n1 2 1.0\n2 3 -1.0\n", encoding="utf-8")
-    G2 = qx.load_gset(gset)
+    G2 = qb.load_gset(gset)
     assert G2.number_of_nodes() == 3 and G2[2][3]["weight"] == -1.0
 
 
 def test_receipt_cache(tmp_path):
-    r = qx.Receipt(
+    r = qb.Receipt(
         "planck2",
         ["oj_job_123"],
         ["https://cloud.ojanvu.com/verify?job=oj_job_123"],
@@ -152,15 +152,15 @@ def test_receipt_cache(tmp_path):
         0.5,
         {"shots": 400},
     )
-    p = qx.save_receipt(r, tmp_path / "receipt.json")
-    loaded = qx.load_receipt(p)
+    p = qb.save_receipt(r, tmp_path / "receipt.json")
+    loaded = qb.load_receipt(p)
     assert loaded == r
 
 
 @LIVE_PLANCK
 def test_max_dicut_live():
     G = nx.DiGraph([(0, 1), (1, 2), (2, 0), (0, 2)])
-    cut, (S, T), r = qx.max_dicut(G)
+    cut, (S, T), r = qb.max_dicut(G)
     assert S | T == set(G) and not S & T
     assert cut >= 2.0
     assert r.verified_on_hardware

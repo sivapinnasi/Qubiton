@@ -1,7 +1,7 @@
 """Live benchmark script comparing NetworkX heuristics vs Ojanvu Planck 2."""
 import os
 import networkx as nx
-import quantx as qx
+import qubiton as qb
 
 
 def main():
@@ -14,7 +14,7 @@ def main():
     ]
     for name, G in graphs:
         print(f"\n=== {name} (n={G.number_of_nodes()}, m={G.number_of_edges()}) ===")
-        qx.compare(G, verbose=True)
+        qb.compare(G, verbose=True)
 
 
 if __name__ == "__main__":

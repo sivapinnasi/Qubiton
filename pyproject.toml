@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quantx"
+name = "qubiton"
 version = "0.2.0"
 description = "Drop-in NP-hard graph solvers for NetworkX, backed by Ojanvu Planck 2"
 authors = [{ name = "Pinnasi Siva Kumar" }]
@@ -29,10 +29,10 @@ classifiers = [
 ]
 
 [project.scripts]
-quantx = "quantx.cli:main"
+qubiton = "qubiton.cli:main"
 
 [project.entry-points."networkx.backends"]
-ojanvu = "quantx.nx_backend:BackendInterface"
+ojanvu = "qubiton.nx_backend:BackendInterface"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.7"]
@@ -49,7 +49,7 @@ ignore_missing_imports = true
 [project.urls]
 Homepage = "https://cloud.ojanvu.com"
 Documentation = "https://cloud.ojanvu.com/#docs"
-Repository = "https://github.com/sivapinnasi/quantx"
+Repository = "https://github.com/sivapinnasi/qubiton"
 
 [tool.setuptools.packages.find]
 where = ["src"]

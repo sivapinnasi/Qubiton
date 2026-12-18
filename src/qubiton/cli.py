@@ -1,4 +1,4 @@
-"""Command-line interface for quantx."""
+"""Command-line interface for qubiton."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +29,7 @@ def _load_graph(path: str) -> nx.Graph:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="quantx",
+        prog="qubiton",
         description="Run NP-hard NetworkX graph solvers on Ojanvu Planck 2.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

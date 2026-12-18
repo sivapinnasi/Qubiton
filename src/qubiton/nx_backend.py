@@ -1,4 +1,4 @@
-"""NetworkX 3.x backend plugin interface for quantx."""
+"""NetworkX 3.x backend plugin interface for qubiton."""
 from __future__ import annotations
 
 from . import solvers

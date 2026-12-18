@@ -1,4 +1,4 @@
-"""qx.compare(G): NetworkX heuristics vs Ojanvu Planck 2, side by side."""
+"""qb.compare(G): NetworkX heuristics vs Ojanvu Planck 2, side by side."""
 from __future__ import annotations
 
 import time
