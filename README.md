@@ -287,7 +287,7 @@ pytest -v
 
 ## Credits
 
-`quantx` is developed independently with the support of the **Ojanvu Planck 2** quantum computer ([ojanvu.com](https://ojanvu.com) · [cloud.ojanvu.com](https://cloud.ojanvu.com)).
+`quantx` is developed independently by **Pinnasi Siva Kumar** with the support of **Ojanvu Quantum Labs** ([ojanvu.com](https://ojanvu.com) · [cloud.ojanvu.com](https://cloud.ojanvu.com)), creators of the **Planck 2** 336-qubit room-temperature optical quantum computer with all-to-all connectivity.
 
 ---
 
