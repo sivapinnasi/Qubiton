@@ -90,7 +90,7 @@ All results below were executed directly on **Ojanvu Planck 2** hardware and inc
 
 ### Zachary's Karate Club (`n=34, m=78`)
 
-| Problem | NetworkX | Ojanvu Planck 2 | Gain vs NX | Verification |
+| Problem | NetworkX | qubiton (Planck 2) | Gain vs NX | Verification |
 | --- | ---: | ---: | ---: | --- |
 | `max_cut` | 61 | 179 | **+193.4%** | [Verify](https://cloud.ojanvu.com/verify?job=oj_job_4a78f839e95443f3) |
 | `maximum_independent_set` | 19 | 20 | **+5.3%** | [Verify](https://cloud.ojanvu.com/verify?job=oj_job_4d003e3a76244a5d) |
@@ -107,7 +107,7 @@ xychart-beta
 
 ### `gnp_32_0.5` (`n=32, m=244`) & Large-Scale Hybrid BQM (`n=600`)
 
-| Graph | Problem | Route | NetworkX | Ojanvu Planck 2 | Gain vs NX | Verification |
+| Graph | Problem | Route | NetworkX | qubiton (Planck 2) | Gain vs NX | Verification |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | `gnp_32_0.5` | `max_cut` | `native-dense` | 154 | 159 | **+3.2%** | [Verify](https://cloud.ojanvu.com/verify?job=oj_job_8b49d949735241b1) |
 | `gnp_32_0.5` | `maximum_independent_set` | `native-dense` | 5 | 6 | **+20.0%** | [Verify](https://cloud.ojanvu.com/verify?job=oj_job_6edbb0c09f884742) |
