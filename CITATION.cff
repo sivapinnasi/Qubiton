@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use qubiton in your research, please cite it as below."
+title: "qubiton: Drop-in NP-hard graph solvers for NetworkX, backed by Ojanvu Planck 2"
+version: 0.4.0
+date-released: 2026-12-18
+license: Apache-2.0
+repository-code: "https://github.com/sivapinnasi/Qubiton"
+authors:
+  - family-names: "Pinnasi"
+    given-names: "Siva Kumar"

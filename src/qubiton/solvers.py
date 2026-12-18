@@ -10,6 +10,7 @@ import networkx as nx
 
 from . import qubo as Q_
 from .backends import BackendResult, get_backend
+from .kernelize import peel_isolated
 from .validate import validate_graph
 
 
@@ -50,14 +51,19 @@ def _run(Q, backend, name):
 # ---------------------------------------------------------------- Max-Cut
 def max_cut(G: nx.Graph, weight: Optional[str] = "weight", backend=None):
     validate_graph(G)
-    nodes, idx = Q_.index_nodes(G)
+    core, isolated = peel_isolated(G)
+    nodes, idx = Q_.index_nodes(core)
     if not nodes:
-        return 0.0, (set(), set()), _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0)
-    W = Q_.weight_matrix(G, nodes, idx, weight)
+        return (
+            0.0,
+            (set(isolated), set()),
+            _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0),
+        )
+    W = Q_.weight_matrix(core, nodes, idx, weight)
     res = _run(Q_.maxcut_qubo(W), backend, "max_cut")
     x = res.x
-    S = {v for v, i in idx.items() if x[i] == 1}
-    return Q_.cut_value(W, x), (S, set(nodes) - S), _receipt([res], len(nodes))
+    S = {v for v, i in idx.items() if x[i] == 1} | set(isolated)
+    return Q_.cut_value(W, x), (S, set(G.nodes()) - S), _receipt([res], len(nodes))
 
 
 # ------------------------------------------------- Independent set / cover
@@ -319,3 +325,40 @@ def minimum_feedback_vertex_set(G: nx.DiGraph, weight: Optional[str] = None, bac
     fvs = set(nodes) - keep
     value = float(sum(w[idx[v]] for v in fvs))
     return value, fvs, _receipt([res], len(nodes))
+
+
+# ------------------------------------------------------- Chromatic Number
+def chromatic_number(G: nx.Graph, backend=None):
+    """Find minimum k with 0 conflicts via binary search over graph_coloring."""
+    validate_graph(G)
+    if G.number_of_nodes() == 0:
+        return 0, {}, _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0)
+    if G.number_of_edges() == 0:
+        col = {v: 0 for v in G.nodes()}
+        return 1, col, _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0)
+    max_deg = max(deg for _, deg in G.degree())
+    lo, hi = 2, max_deg + 1
+    best_k, best_col, best_r = hi, {}, None
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        conflicts, col, r = graph_coloring(G, k=mid, backend=backend)
+        if conflicts == 0:
+            best_k, best_col, best_r = mid, col, r
+            hi = mid - 1
+        else:
+            lo = mid + 1
+    if best_r is None:
+        _, best_col, best_r = graph_coloring(G, k=best_k, backend=backend)
+    return best_k, best_col, best_r
+
+
+# ------------------------------------------------------- Hamiltonian Path
+def hamiltonian_path(G: nx.Graph, backend=None):
+    """Find a Hamiltonian path on Planck 2. Returns (is_valid, path_list, Receipt)."""
+    validate_graph(G)
+    n = G.number_of_nodes()
+    if n < 2:
+        return True, list(G.nodes()), _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], n)
+    _, tour, r = tsp(G, weight=None, backend=backend)
+    valid = all(G.has_edge(tour[i], tour[i + 1]) for i in range(n - 1))
+    return valid, tour, r

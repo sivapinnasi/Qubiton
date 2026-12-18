@@ -2,6 +2,14 @@
 
 All notable changes to `qubiton` are documented in this file.
 
+## [0.4.0] - 2026-12-18
+
+### Added
+- Graph kernelization (`peel_isolated`) integrated into `max_cut` to save QPU qubits on isolated nodes.
+- `qb.chromatic_number(G)` for exact chromatic number search via `graph_coloring`.
+- `qb.hamiltonian_path(G)` for Hamiltonian path detection on Planck 2.
+- `CONTRIBUTING.md`, `CITATION.cff`, and GitHub issue templates.
+
 ## [0.3.0] - 2026-12-18
 
 ### Added

@@ -184,3 +184,26 @@ def test_min_fvs_live():
     assert nx.is_directed_acyclic_graph(rem)
     assert val == len(fvs)
     assert r.verified_on_hardware
+
+
+def test_peel_isolated():
+    G = nx.path_graph(4)
+    G.add_node(99)
+    core, isolated = qb.peel_isolated(G)
+    assert isolated == [99] and 99 not in core
+
+
+@LIVE_PLANCK
+def test_chromatic_number_live():
+    G = nx.cycle_graph(4)
+    k, col, r = qb.chromatic_number(G)
+    assert k == 2 and qb.is_valid_coloring(G, col, k)
+    assert r.verified_on_hardware
+
+
+@LIVE_PLANCK
+def test_hamiltonian_path_live():
+    G = nx.complete_graph(5)
+    valid, path, r = qb.hamiltonian_path(G)
+    assert valid and len(path) == 5 and set(path) == set(G)
+    assert r.verified_on_hardware

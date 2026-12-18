@@ -12,6 +12,8 @@ from .solvers import (
     max_dicut,
     max_k_cut,
     minimum_feedback_vertex_set,
+    chromatic_number,
+    hamiltonian_path,
     Receipt,
 )
 from .compare import compare
@@ -27,8 +29,9 @@ from .validate import (
 from .io import load_dimacs, load_gset
 from .plot import plot_cut, plot_communities, plot_coloring
 from .cache import save_receipt, load_receipt
+from .kernelize import peel_isolated
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 __all__ = [
     "configure",
     "max_cut",
@@ -42,6 +45,9 @@ __all__ = [
     "max_dicut",
     "max_k_cut",
     "minimum_feedback_vertex_set",
+    "chromatic_number",
+    "hamiltonian_path",
+    "peel_isolated",
     "compare",
     "Receipt",
     "PlanckBackend",
