@@ -47,9 +47,9 @@ python_version = "3.9"
 ignore_missing_imports = true
 
 [project.urls]
-Homepage = "https://cloud.ojanvu.com"
-Documentation = "https://cloud.ojanvu.com/#docs"
-Repository = "https://github.com/sivapinnasi/qubiton"
+Homepage = "https://github.com/sivapinnasi/Qubiton"
+Documentation = "https://github.com/sivapinnasi/Qubiton#readme"
+Repository = "https://github.com/sivapinnasi/Qubiton"
 
 [tool.setuptools.packages.find]
 where = ["src"]
