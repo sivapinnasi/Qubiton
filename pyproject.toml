@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qubiton"
-version = "0.2.0"
+version = "0.3.0"
 description = "Drop-in NP-hard graph solvers for NetworkX, backed by Ojanvu Planck 2"
 authors = [{ name = "Pinnasi Siva Kumar" }]
 readme = "README.md"

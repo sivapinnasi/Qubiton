@@ -10,6 +10,8 @@ from .solvers import (
     graph_coloring,
     tsp,
     max_dicut,
+    max_k_cut,
+    minimum_feedback_vertex_set,
     Receipt,
 )
 from .compare import compare
@@ -26,7 +28,7 @@ from .io import load_dimacs, load_gset
 from .plot import plot_cut, plot_communities, plot_coloring
 from .cache import save_receipt, load_receipt
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = [
     "configure",
     "max_cut",
@@ -38,6 +40,8 @@ __all__ = [
     "graph_coloring",
     "tsp",
     "max_dicut",
+    "max_k_cut",
+    "minimum_feedback_vertex_set",
     "compare",
     "Receipt",
     "PlanckBackend",

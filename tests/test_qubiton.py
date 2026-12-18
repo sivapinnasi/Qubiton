@@ -164,3 +164,23 @@ def test_max_dicut_live():
     assert S | T == set(G) and not S & T
     assert cut >= 2.0
     assert r.verified_on_hardware
+
+
+@LIVE_PLANCK
+def test_max_k_cut_live():
+    G = nx.complete_graph(6)
+    cut, parts, r = qb.max_k_cut(G, k=3)
+    assert len(parts) == 3
+    assert set().union(*parts) == set(G)
+    assert cut > 0
+    assert r.verified_on_hardware
+
+
+@LIVE_PLANCK
+def test_min_fvs_live():
+    G = nx.DiGraph([(0, 1), (1, 2), (2, 0), (2, 3), (3, 0)])
+    val, fvs, r = qb.minimum_feedback_vertex_set(G)
+    rem = G.subgraph(set(G) - fvs)
+    assert nx.is_directed_acyclic_graph(rem)
+    assert val == len(fvs)
+    assert r.verified_on_hardware

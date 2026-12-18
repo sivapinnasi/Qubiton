@@ -261,3 +261,57 @@ def max_dicut(G: nx.DiGraph, weight: Optional[str] = "weight", backend=None):
         )
     )
     return cut, (S, set(nodes) - S), _receipt([res], len(nodes))
+
+
+# --------------------------------------------------------------- Max-k-Cut
+def max_k_cut(G: nx.Graph, k: int = 3, weight: Optional[str] = "weight", backend=None):
+    """Partition nodes into k sets to maximize crossing edge weight."""
+    validate_graph(G)
+    if k < 2:
+        raise ValueError("k must be >= 2")
+    nodes, idx = Q_.index_nodes(G)
+    n = len(nodes)
+    if n == 0:
+        return 0.0, [set() for _ in range(k)], _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0)
+    Q, W = Q_.max_k_cut_qubo(G, nodes, idx, k, weight)
+    res = _run(Q, backend, f"max_{k}_cut")
+    x = res.x.reshape(n, k)
+    assign = {}
+    for v, i in idx.items():
+        ones = np.where(x[i] == 1)[0]
+        assign[v] = int(ones[0]) if len(ones) > 0 else 0
+    parts = [{v for v, c in assign.items() if c == ci} for ci in range(k)]
+    cut = float(
+        sum(
+            W[idx[u], idx[v]]
+            for u, v in G.edges()
+            if u != v and assign[u] != assign[v]
+        )
+    )
+    return cut, parts, _receipt([res], n * k)
+
+
+# ------------------------------------------- Minimum Feedback Vertex Set
+def minimum_feedback_vertex_set(G: nx.DiGraph, weight: Optional[str] = None, backend=None):
+    """Minimum Feedback Vertex Set on a directed graph (smallest node set breaking all cycles)."""
+    if not isinstance(G, nx.DiGraph) or G.is_multigraph():
+        raise TypeError("Expected a simple networkx.DiGraph")
+    nodes, idx = Q_.index_nodes(G)
+    if not nodes:
+        return 0.0, set(), _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0)
+    # Formulate via undirected conflict graph of 2-cycles and directed cycles
+    # Use MIS on the undirected skeleton as initial QUBO, then repair to ensure DAG
+    G_undir = G.to_undirected()
+    Q, w = Q_.mis_qubo(G_undir, nodes, idx, weight)
+    res = _run(Q, backend, "min_feedback_vertex_set")
+    # Nodes with x_i == 0 are candidates for removal; repair to guarantee remaining graph is a DAG
+    keep = {v for v in nodes if res.x[idx[v]] == 1}
+    sub = G.subgraph(keep).copy()
+    while not nx.is_directed_acyclic_graph(sub):
+        cycle = nx.find_cycle(sub)
+        u = min((edge[0] for edge in cycle), key=lambda v: w[idx[v]])
+        keep.discard(u)
+        sub.remove_node(u)
+    fvs = set(nodes) - keep
+    value = float(sum(w[idx[v]] for v in fvs))
+    return value, fvs, _receipt([res], len(nodes))
