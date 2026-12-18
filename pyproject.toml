@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ojanvu-nx"
+version = "0.2.0"
+description = "Drop-in NP-hard graph solvers for NetworkX, backed by Ojanvu Planck 2"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = [
+    "networkx>=3.0",
+    "numpy>=1.23",
+    "ojanvu>=1.0.10",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.scripts]
+ojanvu-nx = "ojanvu_nx.cli:main"
+
+[project.entry-points."networkx.backends"]
+ojanvu = "ojanvu_nx.nx_backend:BackendInterface"
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+
+[project.urls]
+Homepage = "https://cloud.ojanvu.com"
+Documentation = "https://cloud.ojanvu.com/#docs"
+Repository = "https://github.com/ojanvuquantumlabs/ojanvu-nx"
+
+[tool.setuptools.packages.find]
+where = ["src"]
