@@ -25,7 +25,7 @@ Executed via `python scripts/benchmark.py` on **Ojanvu Planck 2** hardware (`bac
 
 ### `gnp_16_0.5` ($n = 16$, $m = 56$, `seed=1`)
 
-| Problem | NetworkX | Ojanvu Planck 2 | Gain vs NX | Verification URL |
+| Problem | NetworkX | qubiton (Planck 2) | Gain vs NX | Verification URL |
 | --- | ---: | ---: | ---: | --- |
 | `max_cut` | 40 | 40 | +0.0% | https://cloud.ojanvu.com/verify?job=oj_job_13ba84e614c5412e |
 | `maximum_independent_set` | 5 | 5 | +0.0% | https://cloud.ojanvu.com/verify?job=oj_job_4c4bf0218b7849b1 |
@@ -34,7 +34,7 @@ Executed via `python scripts/benchmark.py` on **Ojanvu Planck 2** hardware (`bac
 
 ### `gnp_32_0.5` ($n = 32$, $m = 244$, `seed=1`)
 
-| Problem | NetworkX | Ojanvu Planck 2 | Gain vs NX | Verification URL |
+| Problem | NetworkX | qubiton (Planck 2) | Gain vs NX | Verification URL |
 | --- | ---: | ---: | ---: | --- |
 | `max_cut` | 154 | 159 | +3.2% | https://cloud.ojanvu.com/verify?job=oj_job_8b49d949735241b1 |
 | `maximum_independent_set` | 5 | 6 | +20.0% | https://cloud.ojanvu.com/verify?job=oj_job_6edbb0c09f884742 |
@@ -43,7 +43,7 @@ Executed via `python scripts/benchmark.py` on **Ojanvu Planck 2** hardware (`bac
 
 ```mermaid
 xychart-beta
-    title "gnp_32_0.5: Ojanvu Planck 2 Gain Over NetworkX (%)"
+    title "gnp_32_0.5: qubiton (Planck 2) Gain Over NetworkX (%)"
     x-axis ["Max-Cut", "Max Independent Set", "Min Vertex Cover", "Modularity"]
     y-axis "Gain (%)" 0 --> 30
     bar [3.2, 20.0, 10.3, 26.9]
@@ -51,7 +51,7 @@ xychart-beta
 
 ### Zachary's Karate Club ($n = 34$, $m = 78$)
 
-| Problem | NetworkX | Ojanvu Planck 2 | Gain vs NX | Verification URL |
+| Problem | NetworkX | qubiton (Planck 2) | Gain vs NX | Verification URL |
 | --- | ---: | ---: | ---: | --- |
 | `max_cut` | 61 | 179 | **+193.4%** | https://cloud.ojanvu.com/verify?job=oj_job_4a78f839e95443f3 |
 | `maximum_independent_set` | 19 | 20 | **+5.3%** | https://cloud.ojanvu.com/verify?job=oj_job_4d003e3a76244a5d |
@@ -60,7 +60,7 @@ xychart-beta
 
 ```mermaid
 xychart-beta
-    title "Zachary's Karate Club: Ojanvu Planck 2 Gain Over NetworkX (%)"
+    title "Zachary's Karate Club: qubiton (Planck 2) Gain Over NetworkX (%)"
     x-axis ["Max-Cut", "Max Independent Set", "Min Vertex Cover", "Modularity"]
     y-axis "Gain (%)" 0 --> 200
     bar [193.4, 5.3, 17.6, 8.3]
@@ -73,6 +73,6 @@ Additional `0.2.0` solvers on Zachary's Karate Club (all verified on hardware):
 
 ### Large-Scale Hybrid BQM (`gnp_600_0.05`, $n = 600 > 512$, `seed=1`)
 
-| Problem | Route | NetworkX | Ojanvu Planck 2 | Gain vs NX | Verification URL |
+| Problem | Route | NetworkX | qubiton (Planck 2) | Gain vs NX | Verification URL |
 | --- | --- | ---: | ---: | ---: | --- |
 | `max_cut` | `hybrid-bqm` | 5495 | 5632 | **+2.5%** | https://cloud.ojanvu.com/verify?job=oj_job_16eeb38a1fee4258 |

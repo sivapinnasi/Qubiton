@@ -99,7 +99,7 @@ All results below were executed directly on **Ojanvu Planck 2** hardware and inc
 
 ```mermaid
 xychart-beta
-    title "Zachary's Karate Club: Ojanvu Planck 2 Gain Over NetworkX (%)"
+    title "Zachary's Karate Club: qubiton (Planck 2) Gain Over NetworkX (%)"
     x-axis ["Max-Cut", "Max Independent Set", "Min Vertex Cover", "Modularity"]
     y-axis "Gain (%)" 0 --> 200
     bar [193.4, 5.3, 17.6, 8.3]
@@ -117,7 +117,7 @@ xychart-beta
 
 ```mermaid
 xychart-beta
-    title "gnp_32_0.5: Ojanvu Planck 2 Gain Over NetworkX (%)"
+    title "gnp_32_0.5: qubiton (Planck 2) Gain Over NetworkX (%)"
     x-axis ["Max-Cut", "Max Independent Set", "Min Vertex Cover", "Modularity"]
     y-axis "Gain (%)" 0 --> 30
     bar [3.2, 20.0, 10.3, 26.9]
