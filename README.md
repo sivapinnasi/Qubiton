@@ -1,4 +1,4 @@
-# ojanvu-nx
+# quantx
 
 Drop-in NP-hard graph solvers for **NetworkX**, backed by **Ojanvu Planck 2** quantum hardware (`ojanvu`).
 
@@ -11,21 +11,21 @@ Drop-in NP-hard graph solvers for **NetworkX**, backed by **Ojanvu Planck 2** qu
   - `<= 512` variables: solved natively on Planck 2 via `client.solve_qubo(...)`.
   - `> 512` variables: solved via `client.solve_hybrid_qubo(...)` (sparse BQM decomposition).
 - **Verifiable Receipts**: Every hardware run returns a `Receipt` with job IDs and verification URLs (`https://cloud.ojanvu.com/verify?job=...`).
-- **Side-by-Side Benchmarking**: `onx.compare(G)` compares NetworkX heuristics against Ojanvu Planck 2.
+- **Side-by-Side Benchmarking**: `qx.compare(G)` compares NetworkX heuristics against Ojanvu Planck 2.
 
 ---
 
 ## Installation
 
 ```bash
-pip install ojanvu-nx
+pip install quantx
 ```
 
 For local development from source:
 
 ```bash
-git clone https://github.com/ojanvuquantumlabs/ojanvu-nx.git
-cd ojanvu-nx
+git clone https://github.com/sivapinnasi/quantx.git
+cd quantx
 pip install -e ".[dev]"
 ```
 
@@ -48,9 +48,9 @@ $env:OJANVU_API_KEY="oj_live_your_key_here"
 Or configure it in Python:
 
 ```python
-import ojanvu_nx as onx
+import quantx as qx
 
-onx.configure(api_key="oj_live_your_key_here")
+qx.configure(api_key="oj_live_your_key_here")
 ```
 
 ---
@@ -59,12 +59,12 @@ onx.configure(api_key="oj_live_your_key_here")
 
 ```python
 import networkx as nx
-import ojanvu_nx as onx
+import quantx as qx
 
-# Uses OJANVU_API_KEY from environment, or call onx.configure(api_key="...")
+# Uses OJANVU_API_KEY from environment, or call qx.configure(api_key="...")
 G = nx.gnp_random_graph(32, 0.5, seed=1)
 
-cut_value, (S, T), receipt = onx.max_cut(G)
+cut_value, (S, T), receipt = qx.max_cut(G)
 print(f"Max-Cut: {cut_value}, |S|={len(S)}, |T|={len(T)}")
 print(receipt)
 ```
@@ -73,16 +73,16 @@ print(receipt)
 
 ## Complete Usage Guide & Code Snippets
 
-### 1. Max-Cut (`onx.max_cut`)
+### 1. Max-Cut (`qx.max_cut`)
 
 Partitions nodes into two sets `(S, T)` to maximize the total weight of edges crossing the cut.
 
 ```python
 import networkx as nx
-import ojanvu_nx as onx
+import quantx as qx
 
 G = nx.karate_club_graph()
-cut_value, (S, T), receipt = onx.max_cut(G)
+cut_value, (S, T), receipt = qx.max_cut(G)
 
 print("Cut value:", cut_value)
 print("Partition S:", S)
@@ -98,21 +98,21 @@ G.add_edge("A", "B", weight=3.5)
 G.add_edge("B", "C", weight=1.2)
 G.add_edge("A", "C", weight=2.0)
 
-cut_value, (S, T), receipt = onx.max_cut(G, weight="weight")
+cut_value, (S, T), receipt = qx.max_cut(G, weight="weight")
 ```
 
 ---
 
-### 2. Maximum Independent Set (`onx.maximum_independent_set`)
+### 2. Maximum Independent Set (`qx.maximum_independent_set`)
 
 Finds the largest set of mutually non-adjacent nodes.
 
 ```python
 import networkx as nx
-import ojanvu_nx as onx
+import quantx as qx
 
 G = nx.gnp_random_graph(24, 0.4, seed=42)
-size, iset, receipt = onx.maximum_independent_set(G)
+size, iset, receipt = qx.maximum_independent_set(G)
 
 print("Independent set size:", size)
 print("Nodes:", iset)
@@ -125,22 +125,22 @@ G = nx.path_graph(5)
 for node in G.nodes():
     G.nodes[node]["priority"] = float(node + 1)
 
-total_weight, iset, receipt = onx.maximum_independent_set(G, weight="priority")
+total_weight, iset, receipt = qx.maximum_independent_set(G, weight="priority")
 print("Total weight:", total_weight, "Selected:", iset)
 ```
 
 ---
 
-### 3. Minimum Vertex Cover (`onx.min_vertex_cover`)
+### 3. Minimum Vertex Cover (`qx.min_vertex_cover`)
 
 Finds the smallest set of nodes such that every edge in `G` has at least one endpoint in the set.
 
 ```python
 import networkx as nx
-import ojanvu_nx as onx
+import quantx as qx
 
 G = nx.gnp_random_graph(24, 0.4, seed=42)
-size, cover, receipt = onx.min_vertex_cover(G)
+size, cover, receipt = qx.min_vertex_cover(G)
 
 print("Vertex cover size:", size)
 print("Cover nodes:", cover)
@@ -149,21 +149,21 @@ print(receipt)
 
 **Weighted Minimum Vertex Cover:**
 ```python
-total_weight, cover, receipt = onx.min_vertex_cover(G, weight="cost")
+total_weight, cover, receipt = qx.min_vertex_cover(G, weight="cost")
 ```
 
 ---
 
-### 4. Community Detection (`onx.modularity_communities`)
+### 4. Community Detection (`qx.modularity_communities`)
 
 Uses Newman divisive bisection—each split is solved as a dense QUBO on Planck 2.
 
 ```python
 import networkx as nx
-import ojanvu_nx as onx
+import quantx as qx
 
 G = nx.planted_partition_graph(4, 10, 0.6, 0.05, seed=3)
-modularity, communities, receipt = onx.modularity_communities(G, max_communities=4)
+modularity, communities, receipt = qx.modularity_communities(G, max_communities=4)
 
 print(f"Modularity Q = {modularity:.4f}")
 print(f"Found {len(communities)} communities")
@@ -176,22 +176,22 @@ print("Job IDs:", receipt.job_ids)
 
 ```python
 # Maximum Clique
-size, clique, receipt = onx.max_clique(G)
+size, clique, receipt = qx.max_clique(G)
 
 # Minimum Dominating Set
-size, dom, receipt = onx.min_dominating_set(G)
+size, dom, receipt = qx.min_dominating_set(G)
 
 # k-Graph Coloring (with greedy conflict repair)
-conflicts, coloring, receipt = onx.graph_coloring(G, k=5)
+conflicts, coloring, receipt = qx.graph_coloring(G, k=5)
 
 # Traveling Salesperson Problem (TSP)
-length, tour, receipt = onx.tsp(G, weight="weight")
+length, tour, receipt = qx.tsp(G, weight="weight")
 ```
 
 ### 6. Async & Batch Execution
 
 ```python
-backend = onx.PlanckBackend(shots=200)
+backend = qx.PlanckBackend(shots=200)
 job = backend.submit(Q, name="async-qubo")
 result = job.result(timeout_sec=120)
 
@@ -207,16 +207,16 @@ results = backend.solve_batch([Q1, Q2], names=["job-1", "job-2"])
 
 ---
 
-### 7. Side-by-Side Benchmarking (`onx.compare`)
+### 7. Side-by-Side Benchmarking (`qx.compare`)
 
 Compare NetworkX's built-in heuristics against Ojanvu Planck 2 across all four problems:
 
 ```python
 import networkx as nx
-import ojanvu_nx as onx
+import quantx as qx
 
 G = nx.gnp_random_graph(32, 0.5, seed=1)
-rows = onx.compare(G)
+rows = qx.compare(G)
 ```
 
 Sample output:
@@ -231,15 +231,15 @@ modularity_communities           ...       ...    +...%  planck2
 
 ---
 
-### 6. Configuration & Custom Backend (`onx.configure`, `PlanckBackend`)
+### 6. Configuration & Custom Backend (`qx.configure`, `PlanckBackend`)
 
 You can customize shots, hybrid block shots, dense variable limit, or pass a custom `PlanckBackend` instance:
 
 ```python
-import ojanvu_nx as onx
+import quantx as qx
 
 # Global defaults
-onx.configure(
+qx.configure(
     api_key="oj_live_your_key_here",
     shots=400,
     shots_per_block=64,
@@ -247,8 +247,8 @@ onx.configure(
 )
 
 # Or per-call backend
-backend = onx.PlanckBackend(shots=1000)
-cut, (S, T), receipt = onx.max_cut(G, backend=backend)
+backend = qx.PlanckBackend(shots=1000)
+cut, (S, T), receipt = qx.max_cut(G, backend=backend)
 ```
 
 ---
@@ -282,6 +282,12 @@ Full live hardware test suite (requires `OJANVU_API_KEY`):
 export OJANVU_API_KEY="oj_live_your_key_here"
 pytest -v
 ```
+
+---
+
+## Credits
+
+`quantx` is developed independently with the support of the **Ojanvu Planck 2** quantum computer ([ojanvu.com](https://ojanvu.com) · [cloud.ojanvu.com](https://cloud.ojanvu.com)).
 
 ---
 

@@ -1,4 +1,4 @@
-"""Optional matplotlib visualization helpers for ojanvu-nx solutions."""
+"""Optional matplotlib visualization helpers for quantx solutions."""
 from __future__ import annotations
 
 import networkx as nx

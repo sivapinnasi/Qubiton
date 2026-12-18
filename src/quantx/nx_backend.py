@@ -1,4 +1,4 @@
-"""NetworkX 3.x backend plugin interface for ojanvu-nx."""
+"""NetworkX 3.x backend plugin interface for quantx."""
 from __future__ import annotations
 
 import networkx as nx

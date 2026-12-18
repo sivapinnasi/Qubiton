@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ojanvu-nx"
+name = "quantx"
 version = "0.2.0"
 description = "Drop-in NP-hard graph solvers for NetworkX, backed by Ojanvu Planck 2"
 readme = "README.md"
@@ -28,10 +28,10 @@ classifiers = [
 ]
 
 [project.scripts]
-ojanvu-nx = "ojanvu_nx.cli:main"
+quantx = "quantx.cli:main"
 
 [project.entry-points."networkx.backends"]
-ojanvu = "ojanvu_nx.nx_backend:BackendInterface"
+ojanvu = "quantx.nx_backend:BackendInterface"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.7"]
@@ -48,7 +48,7 @@ ignore_missing_imports = true
 [project.urls]
 Homepage = "https://cloud.ojanvu.com"
 Documentation = "https://cloud.ojanvu.com/#docs"
-Repository = "https://github.com/ojanvuquantumlabs/ojanvu-nx"
+Repository = "https://github.com/sivapinnasi/quantx"
 
 [tool.setuptools.packages.find]
 where = ["src"]

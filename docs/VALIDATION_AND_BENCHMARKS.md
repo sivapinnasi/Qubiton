@@ -2,14 +2,14 @@
 
 ## 1. Input & Solution Validation
 
-`ojanvu-nx` validates both inputs and hardware-returned solutions:
+`quantx` validates both inputs and hardware-returned solutions:
 
-- **Graph Input Validation (`onx.validate_graph(G)`)**:
+- **Graph Input Validation (`qx.validate_graph(G)`)**:
   - Enforces that `G` is an undirected, simple `networkx.Graph` (raises `TypeError` for directed graphs, multigraphs, or non-NetworkX objects).
 - **Parameter Validation**:
   - `graph_coloring(G, k)` requires `k >= 1`.
   - `modularity_communities(G, max_communities=...)` requires `max_communities >= 1` when specified.
-- **Solution Validators** (exported from `ojanvu_nx`):
+- **Solution Validators** (exported from `quantx`):
   - `is_valid_cut(G, S, T)` — verifies `S` and `T` form a disjoint partition of `G.nodes()`.
   - `is_valid_independent_set(G, iset)` — verifies no two selected nodes share an edge.
   - `is_valid_vertex_cover(G, cover)` — verifies every edge has at least one endpoint in `cover`.

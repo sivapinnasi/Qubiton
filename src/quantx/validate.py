@@ -1,4 +1,4 @@
-"""Solution validators for ojanvu-nx graph solvers."""
+"""Solution validators for quantx graph solvers."""
 from __future__ import annotations
 
 import networkx as nx
