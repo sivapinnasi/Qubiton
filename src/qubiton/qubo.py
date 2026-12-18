@@ -169,7 +169,9 @@ def max_dicut_qubo(G: nx.DiGraph, nodes, idx, weight: str | None) -> tuple[np.nd
     return Q, W
 
 
-def max_k_cut_qubo(G: nx.Graph, nodes, idx, k: int, weight: str | None) -> tuple[np.ndarray, np.ndarray]:
+def max_k_cut_qubo(
+    G: nx.Graph, nodes, idx, k: int, weight: str | None
+) -> tuple[np.ndarray, np.ndarray]:
     """Max-k-Cut QUBO over n*k binary variables x_{v,c}:
     P * sum_v (1 - sum_c x_{v,c})^2 + sum_{(u,v) in E} w_uv sum_c x_{u,c} x_{v,c}."""
     n = len(nodes)

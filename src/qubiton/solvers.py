@@ -272,7 +272,11 @@ def max_k_cut(G: nx.Graph, k: int = 3, weight: Optional[str] = "weight", backend
     nodes, idx = Q_.index_nodes(G)
     n = len(nodes)
     if n == 0:
-        return 0.0, [set() for _ in range(k)], _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0)
+        return (
+            0.0,
+            [set() for _ in range(k)],
+            _receipt([BackendResult(np.zeros(0), 0.0, "planck2", 0.0)], 0),
+        )
     Q, W = Q_.max_k_cut_qubo(G, nodes, idx, k, weight)
     res = _run(Q, backend, f"max_{k}_cut")
     x = res.x.reshape(n, k)
